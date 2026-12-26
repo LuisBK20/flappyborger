@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>La quema del viejo</title>
-<meta name="claude:search" content="Una calle de Quito de noche, en 3D realista, con un año viejo ecuatoriano sentado en su silla. La persona escribe lo que quiere dejar atrás, el monigote sostiene la carta y arde hasta las brasas con campanadas y fuegos artificiales. Quema del monigote, fin de año, tradición de Ecuador, ritual conmemorativo.">
+<meta name="claude:search" content="Una calle de Quito de noche, en 3D realista, con un año viejo ecuatoriano sentado en su silla. La familia escoge hasta cuatro monigotes, les entrega cartas, los quema, les tira camaretas y salta sobre las brasas. Quema del monigote, fin de año, tradición de Ecuador, ritual conmemorativo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@500&family=Permanent+Marker&display=swap">
 <style>
@@ -12,7 +12,7 @@
 html,body{height:100%;margin:0;background:#05070d;color:#f3ece2;font:400 18px/1.5 Alegreya,Georgia,serif;overflow:hidden}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #sombra{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#04060bd9 0,#04060b8c 32%,#04060b00 58%);transition:opacity 2.5s}
-.panel{position:fixed;left:max(6vw,20px);top:50%;transform:translateY(-50%);width:min(430px,40vw);transition:opacity 1.4s,visibility 1.4s}
+.panel{max-height:96vh;overflow-y:auto;position:fixed;left:max(6vw,20px);top:50%;transform:translateY(-50%);width:min(430px,40vw);transition:opacity 1.4s,visibility 1.4s}
 .oculto{opacity:0!important;visibility:hidden;pointer-events:none}
 h1{font-weight:500;font-size:clamp(38px,5vw,60px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em;text-wrap:balance}
 h2{font-weight:500;font-size:32px;line-height:1.1;margin:0 0 14px}
@@ -26,13 +26,27 @@ button.b:hover{text-decoration-color:#f3ece2}
 .fila{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:22px}
 #carta{background:#e9dfc8;color:#2a2219;padding:26px 26px 22px;box-shadow:0 24px 70px #000a;max-height:92vh;overflow:auto}
 #carta label{display:block;font-size:17px}
-#carta textarea,#carta input{display:block;width:100%;margin:2px 0 16px;border:0;border-bottom:1px solid #2a221955;border-radius:0;background:none;color:#1d2a55;font:500 26px/32px Caveat,cursive;padding:0 2px;resize:none}
+#carta textarea,#carta input,#carta select{display:block;width:100%;margin:2px 0 16px;border:0;border-bottom:1px solid #2a221955;border-radius:0;background:none;color:#1d2a55;font:500 26px/32px Caveat,cursive;padding:0 2px;resize:none}
 #carta textarea{height:160px;border:0;background:repeating-linear-gradient(#0000 0 31px,#2a221940 31px 32px) local}
-#carta small{font-size:15px;color:#5a4e3e}
+#carta small{font-size:15px;color:#5a4e3e;display:block}
 #carta button{background:#2a2219;color:#f3ece2}
 #carta button.b{background:none;color:#2a2219;text-decoration-color:#2a221966}
 #carta .fila{margin-top:14px}
-#voz{position:fixed;left:50%;bottom:max(7vh,34px);transform:translateX(-50%);width:min(660px,88vw);text-align:center;font-size:clamp(20px,2.3vw,26px);line-height:1.35;text-shadow:0 1px 14px #000,0 0 4px #000;transition:opacity 1.6s;opacity:0;text-wrap:balance;margin:0;pointer-events:none}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+button.ch{font-size:16px;min-height:44px;padding:8px 14px;background:#f3ece21f;color:#f3ece2}
+button.ch:hover{background:#f3ece233}button.ch[aria-pressed=true]{background:#f3ece2;color:#15100a}
+#armar,#listo{padding:22px;margin-left:-22px;background:#060911c4}
+#armar .et,#armar label,#listo label{display:block;margin:16px 0 6px;color:#cfc4b4;font-size:16px}
+#armar input,#listo input{width:100%;min-height:46px;font:500 18px Alegreya,Georgia,serif;color:#f3ece2;background:#0b0e16b8;border:1px solid #f3ece255;border-radius:3px;padding:8px 12px}
+#listo input{margin-bottom:12px}
+#carta button.ch{background:#2a22191c;color:#2a2219}#dadas:not(:empty){margin-bottom:8px}
+.dos{display:flex;gap:18px}.dos>*{flex:1}#carta select{height:34px;font-size:22px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}
+#polvora{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity 1s,visibility 1s;pointer-events:none}
+#polvora button{pointer-events:auto}#armas{display:flex;gap:6px}
+#armas button{font-size:16px;min-height:44px;padding:8px 14px;background:#07090fa8;color:#f3ece2}#armas button:hover{background:#07090fe0}#armas button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #f3ece2}
+#negro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
+#c{touch-action:manipulation}
+#voz{position:fixed;left:50%;bottom:138px;transform:translateX(-50%);width:min(660px,88vw);text-align:center;font-size:clamp(20px,2.3vw,26px);line-height:1.35;text-shadow:0 1px 14px #000,0 0 4px #000;transition:opacity 1.6s;opacity:0;text-wrap:balance;margin:0;pointer-events:none}
 #son{position:fixed;right:16px;top:12px;font-size:16px;text-shadow:0 1px 8px #000}
 dialog{width:min(640px,92vw);max-height:86vh;border:0;padding:clamp(22px,4vw,40px);background:#0d111b;color:#f3ece2;overflow:auto}
 dialog::backdrop{background:#02040acc}
@@ -42,7 +56,8 @@ dialog h3{font-size:21px;font-weight:700;margin:22px 0 2px;line-height:1.2}
  #sombra{background:linear-gradient(0deg,#04060bf2 0,#04060bc7 34%,#04060b00 60%)}
  .panel{left:20px;right:20px;width:auto;max-width:560px;margin-inline:auto;top:auto;bottom:max(22px,env(safe-area-inset-bottom));transform:none}
  h1{font-size:clamp(34px,10vw,48px);margin-bottom:10px}p{margin-bottom:10px;font-size:17px}.fila{margin-top:14px}
- #carta{padding:20px}#carta textarea{height:128px}
+ #armar{max-height:58vh}#armar,#listo{padding:18px;margin-left:auto}#armar .chs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:3px 18px;scrollbar-width:none}#armar .ch{flex:none}.fila{gap:4px 20px}button.ch{font-size:15px;padding:6px 11px}#armas{gap:5px}#armas button{font-size:15px;padding:8px 9px}.panel h2{font-size:27px;margin-bottom:8px}
+ #carta{padding:20px}#carta textarea{height:96px}
 }
 @media(max-height:560px){.panel{font-size:16px}h1{font-size:34px;margin-bottom:8px}.fila{margin-top:8px}#carta textarea{height:64px}}
 </style>
@@ -55,31 +70,51 @@ dialog h3{font-size:21px;font-weight:700;margin:22px 0 2px;line-height:1.2}
   <h1>Se va el <span class="anio">2026</span></h1>
   <p id="intro">El viejo ya está sentado en la calle, con la ropa que nadie va a volver a usar. Acompáñalo un rato antes de prenderlo.</p>
   <p id="hora"></p>
-  <div class="fila"><button id="escribir">Escribirle una carta</button><button class="b" id="tradicion">La tradición</button></div>
+  <div class="fila"><button id="escoger">Escoger al viejo</button><button class="b" id="tradicion">La tradición</button></div>
+</section>
+
+<section class="panel oculto" id="armar" aria-labelledby="armarT">
+  <h2 id="armarT">¿A quién quemamos?</h2>
+  <div class="chs" id="fila"></div>
+  <p class="et">Personaje</p>
+  <div class="chs" id="tipos"></div>
+  <label for="letrero">Qué dice su letrero</label>
+  <input id="letrero" maxlength="22">
+  <div class="fila"><button id="acartas">Escribir las cartas</button><button class="b" id="otro">Agregar otro viejo</button><button class="b" id="quitar">Quitar este</button></div>
 </section>
 
 <form class="panel oculto" id="carta" autocomplete="off">
   <label for="texto">Lo que quieres que se vaya con él</label>
   <textarea id="texto" maxlength="220" placeholder="Las despedidas en el aeropuerto…"></textarea>
-  <label for="lugar">¿Desde dónde lo quemas?</label>
-  <input id="lugar" maxlength="40" placeholder="Madrid, Nueva York, Milán…">
-  <small>Nadie más la lee. No se guarda ni se envía.</small>
-  <div class="fila"><button>Dársela al viejo</button><button type="button" class="b" id="sincarta">Quemarlo sin carta</button></div>
+  <div class="dos"><div><label for="de">Firma</label><input id="de" maxlength="18" placeholder="Mamá"></div>
+  <div id="paraF"><label for="para">Para</label><select id="para"></select></div></div>
+  <div class="chs" id="dadas"></div>
+  <small id="yaestan"></small><small>No se guarda ni se envía.</small>
+  <div class="fila"><button id="dar">Entregar la carta</button><button type="button" class="b" id="seguir">Quemar sin cartas</button></div>
 </form>
 
 <section class="panel oculto" id="listo">
-  <h2 id="listoT">Ya tiene tu carta</h2>
-  <p>Ponte cómodo y, si puedes, sube el volumen. Tarda unos tres minutos en hacerse ceniza.</p>
+  <h2 id="listoT">Ya tiene la carta</h2>
+  <p>Sube el volumen. Tarda unos tres minutos en hacerse ceniza. Mientras arde, toca la calle para tirar camaretas.</p>
+  <label for="lugar">¿Desde dónde queman?</label>
+  <input id="lugar" maxlength="40" placeholder="Madrid, Nueva York, Milán…">
   <p id="espera" hidden></p>
-  <div class="fila"><button id="prender">Prenderlo</button><button class="b" id="medianoche" hidden>Esperar la medianoche de Ecuador</button></div>
+  <div class="fila"><button id="prender">Prenderlo</button><button class="b" id="medianoche" hidden>Esperar la medianoche de Ecuador</button><button class="b" id="volver">Cambiar algo</button></div>
 </section>
 
 <section class="panel oculto" id="fin">
   <h1>Se fue el <span class="anio">2026</span></h1>
   <p id="acta"></p>
   <p>Ahora llama a tu casa.</p>
-  <div class="fila"><button id="brasas">Quedarme junto a las brasas</button><button class="b" id="otra">Empezar de nuevo</button></div>
+  <div class="fila"><button id="saltarF">Saltar las brasas</button><button class="b" id="brasas">Quedarme aquí</button><button class="b" id="otra">Quemar otro</button></div>
 </section>
+
+<div id="polvora" class="oculto">
+  <button id="saltar" class="oculto">Saltar las brasas</button>
+  <button id="terminar" hidden>Terminar</button>
+  <div id="armas" role="group" aria-label="Pólvora"><button value="petardo">Petardo</button><button value="camareta">Camareta</button><button value="ristra">Ristra</button><button value="volcan">Volcán</button><button value="volador">Volador</button></div>
+</div>
+<div id="negro"></div>
 
 <p id="voz" aria-live="polite"></p>
 <button class="b" id="son" aria-pressed="true">Silenciar</button>
@@ -102,8 +137,10 @@ dialog h3{font-size:21px;font-weight:700;margin:22px 0 2px;line-height:1.2}
 
 <script src="three.min.js"></script>
 <script src="escena.js"></script>
+<script src="viejos.js"></script>
 <script src="fuego.js"></script>
 <script src="sonido.js"></script>
+<script src="polvora.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

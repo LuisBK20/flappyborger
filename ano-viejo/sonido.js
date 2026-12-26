@@ -27,7 +27,12 @@ const Sonido=(()=>{
   function petardo(p=0,cerca=.4){if(!x)return;const t=x.currentTime+.35+r()*.8;golpe(t,.5+r()*.5,130+r()*160,1.9*cerca,'lowpass',rev,p);golpe(t,.14,500,.8*cerca,'lowpass',out,p);if(r()<.45)for(let i=0;i<16;i++)golpe(t+.35+r()*.8,.012,2300,.09,'bandpass',rev,p)}
   function campana(){if(!x)return;const t=x.currentTime+.05;[[.5,.5,9],[1,.42,7],[1.19,.3,5],[1.5,.2,4],[2,.32,3.4],[2.74,.14,2],[3.0,.12,1.6],[4.1,.07,1]].forEach(([m,g,d])=>{const o=x.createOscillator(),a=x.createGain();o.frequency.value=311*m*(1+(r()-.5)*.002);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g*.12,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(rev);a.connect(out);o.start(t);o.stop(t+d+.1)});golpe(t,.05,1400,.12,'bandpass',rev)}
   function fosforo(){if(!x)return;const t=x.currentTime;for(let i=0;i<9;i++)golpe(t+i*.022,.05,3600+r()*1500,.2,'bandpass',out);golpe(t+.2,1.1,2400,.5,'bandpass',out)}
+  function sub(t,f0,f1,d,g){const o=x.createOscillator(),a=x.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(out);o.start(t);o.stop(t+d+.02)}
+  function trueno(f,p=0){if(!x)return;const t=x.currentTime;golpe(t,.05+f*.05,1800,1.1*f,'highpass',out,p);golpe(t,.35+f*.5,300,1.8*f,'lowpass',out,p);golpe(t,.5,700,1.5*f,'lowpass',rev,p);if(f>.5)sub(t,120,32,.5,.9*f)}
+  function silbo(d){if(!x)return;const t=x.currentTime,o=x.createOscillator(),a=x.createGain();o.type='triangle';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(2600,t+d);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(.05,t+.1);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a).connect(rev);o.start(t);o.stop(t+d);golpe(t,d*1.2,2600,.4,'highpass',out)}
+  function siseo(d,g=.16){if(!x)return;const t=x.currentTime,s=x.createBufferSource(),k=x.createBiquadFilter(),a=x.createGain();s.buffer=ruido;s.loop=true;s.playbackRate.value=2;k.type='highpass';k.frequency.value=2400;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g*4,t+.2);a.gain.setValueAtTime(g*4,t+d*.8);a.gain.linearRampToValueAtTime(0,t+d);s.connect(k).connect(a).connect(out);s.start(t);s.stop(t+d)}
+  function pisada(f=.5){if(!x)return;const t=x.currentTime;golpe(t,.09,170,2*f,'lowpass',out);golpe(t+.01,.05,1300,.25*f,'bandpass',out)}
   function musica(g,s=4){if(x)musG.gain.setTargetAtTime(g,x.currentTime,s/3)}
   function activar(v){on=v;if(x)out.gain.setTargetAtTime(v?.9:0,x.currentTime,.15)}
-  return{iniciar,cuadro,petardo,campana,fosforo,musica,activar}
+  return{iniciar,cuadro,petardo,campana,fosforo,trueno,silbo,siseo,pisada,musica,activar}
 })();
