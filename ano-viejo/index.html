@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>La quema del viejo</title>
-<meta name="claude:search" content="Una calle de Quito de noche, en 3D realista, con un año viejo ecuatoriano sentado en su silla. La familia escoge hasta cuatro monigotes, les entrega cartas, los quema, les tira camaretas y salta sobre las brasas. Quema del monigote, fin de año, tradición de Ecuador, ritual conmemorativo.">
+<meta name="claude:search" content="Una calle de Quito de noche, en 3D realista, con un año viejo ecuatoriano sentado en su silla. La familia escoge hasta cuatro monigotes, les entrega cartas, los quema, les echa leña y camaretas, corre con la maleta y salta sobre las brasas. Quema del monigote, fin de año, tradición de Ecuador, ritual conmemorativo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@500&family=Permanent+Marker&display=swap">
 <style>
@@ -42,11 +42,12 @@ button.ch:hover{background:#f3ece233}button.ch[aria-pressed=true]{background:#f3
 #carta button.ch{background:#2a22191c;color:#2a2219}#dadas:not(:empty){margin-bottom:8px}
 .dos{display:flex;gap:18px}.dos>*{flex:1}#carta select{height:34px;font-size:22px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}
 #polvora{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity 1s,visibility 1s;pointer-events:none}
-#polvora button{pointer-events:auto}#armas{display:flex;gap:6px}
+#polvora button{pointer-events:auto}#armas{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:96vw}
+button#maleta{background:#07090fa8;color:#f3ece2;min-height:44px;padding:8px 18px}button#maleta:hover{background:#07090fe0}
 #armas button{font-size:16px;min-height:44px;padding:8px 14px;background:#07090fa8;color:#f3ece2}#armas button:hover{background:#07090fe0}#armas button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #f3ece2}
 #negro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
 #c{touch-action:manipulation}
-#voz{position:fixed;left:50%;bottom:138px;transform:translateX(-50%);width:min(660px,88vw);text-align:center;font-size:clamp(20px,2.3vw,26px);line-height:1.35;text-shadow:0 1px 14px #000,0 0 4px #000;transition:opacity 1.6s;opacity:0;text-wrap:balance;margin:0;pointer-events:none}
+#voz{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);width:min(660px,88vw);text-align:center;font-size:clamp(20px,2.3vw,26px);line-height:1.35;text-shadow:0 1px 14px #000,0 0 4px #000;transition:opacity 1.6s;opacity:0;text-wrap:balance;margin:0;pointer-events:none}
 #son{position:fixed;right:16px;top:12px;font-size:16px;text-shadow:0 1px 8px #000}
 dialog{width:min(640px,92vw);max-height:86vh;border:0;padding:clamp(22px,4vw,40px);background:#0d111b;color:#f3ece2;overflow:auto}
 dialog::backdrop{background:#02040acc}
@@ -95,7 +96,7 @@ dialog h3{font-size:21px;font-weight:700;margin:22px 0 2px;line-height:1.2}
 
 <section class="panel oculto" id="listo">
   <h2 id="listoT">Ya tiene la carta</h2>
-  <p>Sube el volumen. Tarda unos tres minutos en hacerse ceniza. Mientras arde, toca la calle para tirar camaretas.</p>
+  <p>Sube el volumen. Tarda cerca de un minuto y medio en hacerse ceniza. Mientras más cosas le eches, más rápido arde.</p>
   <label for="lugar">¿Desde dónde queman?</label>
   <input id="lugar" maxlength="40" placeholder="Madrid, Nueva York, Milán…">
   <p id="espera" hidden></p>
@@ -112,7 +113,8 @@ dialog h3{font-size:21px;font-weight:700;margin:22px 0 2px;line-height:1.2}
 <div id="polvora" class="oculto">
   <button id="saltar" class="oculto">Saltar las brasas</button>
   <button id="terminar" hidden>Terminar</button>
-  <div id="armas" role="group" aria-label="Pólvora"><button value="petardo">Petardo</button><button value="camareta">Camareta</button><button value="ristra">Ristra</button><button value="volcan">Volcán</button><button value="volador">Volador</button></div>
+  <button id="maleta">Correr con la maleta</button>
+  <div id="armas" role="group" aria-label="Qué echarle"><button value="ropa">Ropa vieja</button><button value="lena">Leña</button><button value="petardo">Petardo</button><button value="camareta">Camareta</button><button value="ristra">Ristra</button><button value="volcan">Volcán</button><button value="volador">Volador</button></div>
 </div>
 <div id="negro"></div>
 

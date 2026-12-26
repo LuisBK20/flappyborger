@@ -12,26 +12,26 @@ function crearFuego(renderer,escena){
   const px=`const vec2 e=vec2(1./${VW}.,1./${VH}.);const vec2 D=vec2(${DW},${DH});`;
   const S=(...k)=>Object.fromEntries(k.map(n=>[n,{value:null}])),N=(o)=>Object.fromEntries(Object.entries(o).map(([k,x])=>[k,{value:x}]));
   const mCurl=mat(px+'uniform sampler2D V;void main(){float c=texture2D(V,v+vec2(e.x,0.)).y-texture2D(V,v-vec2(e.x,0.)).y-texture2D(V,v+vec2(0.,e.y)).x+texture2D(V,v-vec2(0.,e.y)).x;gl_FragColor=vec4(c);}',S('V'));
-  const mVel=mat(px+NOISE+`uniform sampler2D V,T,C,M;uniform float dt,t,viento;uniform vec4 bo[3];void main(){
+  const mVel=mat(px+NOISE+`uniform sampler2D V,T,C,M;uniform float dt,t,viento;uniform vec4 bo[6];void main(){
     vec2 a=v-texture2D(V,v).xy*dt/D;vec2 u=texture2D(V,a).xy;float h=texture2D(T,v).x;
     float l=abs(texture2D(C,v-vec2(e.x,0.)).x),r=abs(texture2D(C,v+vec2(e.x,0.)).x),b=abs(texture2D(C,v-vec2(0.,e.y)).x),q=abs(texture2D(C,v+vec2(0.,e.y)).x),c=texture2D(C,v).x;
     vec2 g=vec2(q-b,l-r);g/=length(g)+1e-3;u+=g*c*vec2(1.,1.)*dt*9.;
     u.y+=dt*h*9.5;vec2 w=v*D;
     u+=dt*min(h*2.,1.)*13.*vec2(n3(vec3(w*vec2(3.2,2.),t*1.9))-.5,n3(vec3(w*3.+20.,t*2.1))-.5);
     u.x+=dt*(viento*.8*v.y+(n3(vec3(w*6.,t*4.))-.5)*4.*min(h*2.,1.));
-    for(int i=0;i<3;i++){vec2 q=w-bo[i].xy;float r=length(q)+.02;u+=q/r*bo[i].w*exp(-r*r/(bo[i].z*bo[i].z))*5.;}
+    for(int i=0;i<6;i++){vec2 q=w-bo[i].xy;float r=length(q)+.02;u+=q/r*bo[i].w*exp(-r*r/(bo[i].z*bo[i].z))*5.;}
     u*=1.-dt*.85;float bd=smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v.x);u.x*=bd;if(v.y<.03)u.y=max(u.y,0.);
     gl_FragColor=vec4(clamp(u,-7.,7.),0.,1.);}`,{...S('V','T','C','M'),...N({dt:.016,t:0,viento:0}),bo:{value:null}});
   const mDiv=mat(px+'uniform sampler2D V,M;void main(){float d=(texture2D(V,v+vec2(e.x,0.)).x-texture2D(V,v-vec2(e.x,0.)).x+texture2D(V,v+vec2(0.,e.y)).y-texture2D(V,v-vec2(0.,e.y)).y)*.5;gl_FragColor=vec4(d-.035*texture2D(M,v).x);}',S('V','M'));
   const mPre=mat(px+'uniform sampler2D P,Q;void main(){float s=texture2D(P,v+vec2(e.x,0.)).x+texture2D(P,v-vec2(e.x,0.)).x+texture2D(P,v+vec2(0.,e.y)).x+texture2D(P,v-vec2(0.,e.y)).x;gl_FragColor=vec4((s-texture2D(Q,v).x)*.25)*step(v.y,.995);}',S('P','Q'));
   const mGra=mat(px+'uniform sampler2D P,V;void main(){vec2 u=texture2D(V,v).xy-.5*vec2(texture2D(P,v+vec2(e.x,0.)).x-texture2D(P,v-vec2(e.x,0.)).x,texture2D(P,v+vec2(0.,e.y)).x-texture2D(P,v-vec2(0.,e.y)).x);gl_FragColor=vec4(u,0.,1.);}',S('P','V'));
-  const mCal=mat(px+NOISE+`uniform sampler2D V,T,M;uniform float dt,t;uniform vec3 pi[4];uniform vec4 bo[3];void main(){
+  const mCal=mat(px+NOISE+`uniform sampler2D V,T,M;uniform float dt,t;uniform vec3 pi[4];uniform vec4 bo[6];void main(){
     vec2 a=v-texture2D(V,v).xy*dt/D;a=v-texture2D(V,(v+a)*.5).xy*dt/D;vec4 c=texture2D(T,a);vec2 w=v*D;
     float n=n3(vec3(w.x*7.,w.y*4.-t*3.5,t*1.6))*.6+n3(vec3(w.x*17.,w.y*9.-t*6.,t*2.4))*.4;
     float h=c.x;h-=dt*(.2+.62*h*h+1.05*(1.-n)*smoothstep(.0,.6,h));h=max(h,0.);
     float f=texture2D(M,v).x*smoothstep(.4,.7,n);
     for(int i=0;i<4;i++){vec2 q=(w-pi[i].xy)*vec2(1.,.6);f=max(f,pi[i].z*exp(-dot(q,q)*1500.));}
-    float bh=0.;for(int i=0;i<3;i++){vec2 q=w-bo[i].xy;bh+=bo[i].w*exp(-dot(q,q)/(bo[i].z*bo[i].z)*2.5)*(.4+n);}h+=bh*.9;
+    float bh=0.;for(int i=0;i<6;i++){vec2 q=w-bo[i].xy;bh+=bo[i].w*exp(-dot(q,q)/(bo[i].z*bo[i].z)*2.5)*(.4+n);}h+=bh*.9;
     h=min(h+dt*f*15.,1.3);
     float s=c.y*(1.-dt*.32)+dt*(smoothstep(.02,.25,c.x)*(1.-smoothstep(.3,.7,c.x))*1.1+f*.25)+bh*.9;
     float bd=smoothstep(0.,.05,v.x)*smoothstep(1.,.95,v.x)*smoothstep(1.,.86,v.y);
@@ -51,7 +51,7 @@ function crearFuego(renderer,escena){
       float s=clamp(c.y*.42,0.,.62)*smoothstep(0.,.2,v.x)*smoothstep(1.,.8,v.x);if(F<.9)s*=.3;
       vec3 hu=vec3(.022,.02,.02)+vec3(.13,.06,.025)*L*exp(-v.y*2.6);
       gl_FragColor=vec4(col*I*F+hu*s*F,clamp(s*.62*F+k*.24*F,0.,.9));}`});
-    const o=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),m);o.position.set(0,DY+DH/2,z);o.renderOrder=z>0?5:3;o.frustumCulled=false;scene.add(o);return o};
+    const o=new THREE.Mesh(new THREE.PlaneGeometry(DW,DH),m);o.position.set(0,DY+DH/2,z);o.userData.z=z;o.renderOrder=z>0?5:3;o.frustumCulled=false;scene.add(o);return o};
   const llamas=[plano(-.12,1,1,0),plano(.62,.6,1.06,.006)];
 
   // chispas
@@ -77,14 +77,17 @@ function crearFuego(renderer,escena){
   function reiniciar(){for(const r of[v0,v1,p0,p1,t0,t1]){renderer.setRenderTarget(r);renderer.setClearColor(0,0);renderer.clear()}renderer.setRenderTarget(null);ch.forEach(s=>s.v=0);af.forEach(s=>s.v=0);ap.fill(-999)}
   reiniciar();
   const ocultos=[];
-  const golpes=[0,0,0].map(()=>new THREE.Vector4(0,0,1,0));let ig=0;
-  function soplo(x,y,r,f){golpes[ig=(ig+1)%3].set(x+DW/2,y-DY,r,f)}
+  const golpes=[0,0,0,0,0,0].map(()=>new THREE.Vector4(0,0,1,0));let ig=0;
+  let ang=0;
+  // gira la simulación para que siempre mire a la cámara
+  function giro(a){ang=a;oc.position.set(Math.sin(a)*6,0,Math.cos(a)*6);oc.rotation.y=a;oc.updateMatrixWorld();llamas.forEach(l=>{const z=l.userData.z;l.position.x=Math.sin(a)*z;l.position.z=Math.cos(a)*z;l.rotation.y=a})}
+  function soplo(x,y,r,f,z=0){x=x*Math.cos(ang)-z*Math.sin(ang);golpes[ig=(ig+1)%6].set(x+DW/2,y-DY,r,f)}
   function paso(dt,t,{ign,luz}){
     // 1. qué arde ahora mismo
     U.uMask.value=1;ocultos.length=0;scene.children.forEach(o=>{if(o!==viejo&&!o.isLight&&o.visible){o.visible=false;ocultos.push(o)}});const bg=scene.background;scene.background=null;
     const sh=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;renderer.setRenderTarget(mask);renderer.setClearColor(0,0);renderer.clear();renderer.render(scene,oc);renderer.shadowMap.autoUpdate=sh;
     U.uMask.value=0;scene.background=bg;ocultos.forEach(o=>o.visible=true);
-    mCal.uniforms.pi.value.forEach((p,i)=>ign[i]?p.set(ign[i].x-.2+DW/2,.13-DY,ign[i].f):p.set(0,0,0));
+    mCal.uniforms.pi.value.forEach((p,i)=>ign[i]?p.set((ign[i].x-.2)*Math.cos(ang)+DW/2,.13-DY,ign[i].f):p.set(0,0,0));
     // 2. fluido
     const u=(m,o)=>{for(const k in o)m.uniforms[k].value=o[k];return m};
     pasa(u(mCurl,{V:v0.texture}),cu);
@@ -112,5 +115,5 @@ function crearFuego(renderer,escena){
     let a=hdr;niv.forEach((n,i)=>{mBaja.uniforms.A.value=a.texture;mBaja.uniforms.e.value.set(1/a.width,1/a.height);mBaja.uniforms.u0.value=i?0:.9;pasa(mBaja,n[0]);a=n[0]});
     for(let i=niv.length-2;i>=0;i--){mSube.uniforms.A.value=a.texture;mSube.uniforms.B.value=niv[i][0].texture;mSube.uniforms.e.value.set(1/a.width,1/a.height);pasa(mSube,niv[i][1]);a=niv[i][1]}
     Object.assign(mFin.uniforms.A,{value:hdr.texture});mFin.uniforms.B.value=a.texture;mFin.uniforms.L.value=L;mFin.uniforms.c.value.copy(c);mFin.uniforms.asp.value.set(asp,1);pasa(mFin,null)}
-  return{llamas,punto,pts,soplo,paso,chispas,artificio,cohete,medir,revelar,reiniciar}
+  return{giro,llamas,punto,pts,soplo,paso,chispas,artificio,cohete,medir,revelar,reiniciar}
 }

@@ -121,8 +121,11 @@ function crearEscena(){
     const bump=tex(al,false);return new THREE.MeshStandardMaterial({map:tex(al),bumpMap:bump,bumpScale:2.5,emissiveMap:tex(em),emissive:0xffffff,emissiveIntensity:.85,roughness:.95})}
   const liso=(c,r=.95)=>new THREE.MeshStandardMaterial({color:c,roughness:r}),caja=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);return o};
   const mVer=liso(0x4a4743),mTeja=liso(0x4a2618),mHier=liso(0x0b0a0a,.6);
-  for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(18,9),fachada(s<0?0:1,s<0?'#2f4f78':'#8a5a26'));p.position.set(s*3.9,4.5,-7.2);p.rotation.y=-s*Math.PI/2;p.receiveShadow=true;scene.add(p);
-    caja(1.05,.15,26,s*3.38,.075,-5,mVer);caja(.8,.12,18,s*3.6,7.6,-7.2,mTeja);
+  for(const s of[-1,1]){const mf=fachada(s<0?0:1,s<0?'#2f4f78':'#8a5a26');
+    // la otra mitad de la calle, la que se ve al darse la vuelta
+    const p2=new THREE.Mesh(new THREE.PlaneGeometry(18,9),mf);p2.position.set(s*3.9,4.5,10.8);p2.rotation.y=-s*Math.PI/2;scene.add(p2);caja(.8,.12,18,s*3.6,7.6,10.8,mTeja);if(s>0){const p3=new THREE.Mesh(new THREE.PlaneGeometry(18,9),mf);p3.position.set(1.5,4.5,18.9);p3.rotation.y=Math.PI;scene.add(p3)}
+    const p=new THREE.Mesh(new THREE.PlaneGeometry(18,9),mf);p.position.set(s*3.9,4.5,-7.2);p.rotation.y=-s*Math.PI/2;p.receiveShadow=true;scene.add(p);
+    caja(1.05,.15,45,s*3.38,.075,-4,mVer);caja(.8,.12,18,s*3.6,7.6,-7.2,mTeja);
     for(const z of[-3.4,-11.2]){caja(.6,.07,1.9,s*3.62,3.62,z+(s>0?3.9:0),mHier);for(let i=0;i<13;i++)caja(.018,.8,.018,s*3.34,4.02,z+(s>0?3.9:0)-.9+i*.15,mHier);caja(.035,.035,1.9,s*3.34,4.43,z+(s>0?3.9:0),mHier)}}
   // poste y cables
   const post=new THREE.Mesh(new THREE.CylinderGeometry(.085,.13,9,18),liso(0x55504a));post.position.set(-3.05,4.5,-5.6);scene.add(post);
@@ -130,7 +133,7 @@ function crearEscena(){
   for(let i=0;i<5;i++)cable([-3.05,6.1+i*.13,-5.6],[3.9,5.6+i*.2,-8-i*.3],.5+i*.13,.012,mHier);
   // foquitos de navidad cruzando la calle
   const col=[0xffb04a,0xff3a22,0xffb04a,0x3f7dff,0xffb04a,0x37c46a],focos=[];
-  [[-3.85,4.1,-3.2,3.85,3.75,-4.4,.75],[-3.85,4.4,-8,3.85,4.6,-7.4,.8],[-3.85,4.7,-12.5,3.85,4.4,-12,.7]].forEach((l,j)=>{const q=cable(l.slice(0,3),l.slice(3,6),l[6]*1.6,.008,mHier);for(let i=1;i<20;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.036,12,10),new THREE.MeshBasicMaterial({color:new THREE.Color(col[(i+j)%6]).multiplyScalar(2.1)}));f.position.copy(q.getPoint(i/20));f.position.y-=.05;scene.add(f);focos.push(f)}});
+  [[-3.85,4.1,-3.2,3.85,3.75,-4.4,.75],[-3.85,4.4,-8,3.85,4.6,-7.4,.8],[-3.85,4.7,-12.5,3.85,4.4,-12,.7],[-3.85,4.1,5.6,3.85,4.3,6.4,.7],[-3.85,4.5,11,3.85,4.2,10.4,.8]].forEach((l,j)=>{const q=cable(l.slice(0,3),l.slice(3,6),l[6]*1.6,.008,mHier);for(let i=1;i<20;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.036,12,10),new THREE.MeshBasicMaterial({color:new THREE.Color(col[(i+j)%6]).multiplyScalar(2.1)}));f.position.copy(q.getPoint(i/20));f.position.y-=.05;scene.add(f);focos.push(f)}});
 
   // ---- ciudad en la ladera, fuera de foco ----
   const ciudad=lienzo(2048,1024,(g,w,h)=>{const G=g.createLinearGradient(0,0,0,h);G.addColorStop(0,'#04060d');G.addColorStop(.38,'#0a0f1d');G.addColorStop(.56,'#2a2026');G.addColorStop(.7,'#3b2719');G.addColorStop(1,'#120c0a');g.fillStyle=G;g.fillRect(0,0,w,h);
@@ -146,7 +149,7 @@ function crearEscena(){
     g.globalCompositeOperation='lighter';for(let i=0;i<150;i++){const a=RR(-1,1);luz(px+a*170,py+50+Math.abs(a)*85+R()*60,RR(1.3,2.8),RR(.15,.5))}
     g.filter='blur(1.6px)';g.translate(px,py+10);g.scale(.62,.62);g.translate(-px,-py-10);g.fillStyle='#8f9096';g.beginPath();g.moveTo(px-5,py+10);g.quadraticCurveTo(px-6,py-16,px-1,py-28);g.lineTo(px+2,py-28);g.quadraticCurveTo(px+7,py-14,px+6,py+10);g.fill();g.beginPath();g.moveTo(px-2,py-18);g.lineTo(px-14,py-31);g.lineTo(px-9,py-12);g.lineTo(px+9,py-12);g.lineTo(px+15,py-29);g.fill();g.filter='none';g.setTransform(1,0,0,1,0,0);
     const s=g.createRadialGradient(px,py-10,0,px,py-10,70);s.addColorStop(0,'#c9d4ff1c');s.addColorStop(1,'#c9d4ff00');g.fillStyle=s;g.fillRect(px-80,py-90,160,160)});
-  const cielo=new THREE.Mesh(new THREE.PlaneGeometry(92,46),new THREE.MeshBasicMaterial({map:tex(ciudad),color:new THREE.Color(1.9,1.9,1.9)}));cielo.position.set(0,2.6,-60);scene.add(cielo);
+  const cielo=new THREE.Mesh(new THREE.PlaneGeometry(92,46),new THREE.MeshBasicMaterial({map:tex(ciudad),color:new THREE.Color(1.9,1.9,1.9)}));cielo.position.set(0,2.6,-60);scene.add(cielo);const cielo2=cielo.clone();cielo2.position.set(0,12,60);cielo2.rotation.y=Math.PI;scene.add(cielo2);
   // la calle baja: borde oscuro
   caja(9,.5,.3,0,-.1,-26.9,liso(0x080808));
 
@@ -161,5 +164,5 @@ function crearEscena(){
   function acomodar(){const n=viejos.length;viejos.forEach((v,i)=>{const x=(i-(n-1)/2)*.92;v.g.position.set(x,0,n>2&&i%2?-.12:0);v.g.rotation.y=n==1?-.16:-x*.2-.04});U.uV.value.forEach((u,i)=>{const v=viejos[i];v?u.set(v.g.position.x,v.g.position.z,-1,0):u.set(0,0,-1,99)})}
   function poner(i,tipo){const n=crearViejo(tipo);viejos[i]?.soltar();viejos[i]=n;viejo.add(n.g);acomodar();return n}
   function quitar(i){viejos[i].soltar();viejos.splice(i,1);acomodar()}
-  return{scene,viejo,viejos,poner,quitar,farol,contra,frente,cieloL,luces:[f1,f2,f3]}
+  return{scene,viejo,viejos,poner,quitar,farol,contra,frente,cieloL,lejos,luces:[f1,f2,f3]}
 }
